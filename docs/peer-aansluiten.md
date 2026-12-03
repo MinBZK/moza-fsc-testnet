@@ -506,6 +506,7 @@ inclusief wat te doen als een accept-handtekening onderweg strandt.
 |----------|---------|
 | `missing port in manager address` | `:443` ontbreekt in `SELF_ADDRESS` of `DIRECTORY_MANAGER_ADDRESS` |
 | `required flag(s) "controller-registration-api-address" not set` | `CONTROLLER_REGISTRATION_API_ADDRESS` ontbreekt; verplicht voor elke manager |
+| `'<host>' is not in the list of DNS names of the certificate` | de host uit `SELF_ADDRESS` staat niet letterlijk in CN of SAN van het group-cert; een wildcard telt niet. Nieuwe CSR, opnieuw tekenen |
 | `certificate signed by unknown authority` | group/internal verwisseld, of `out/.../cert.pem` zonder intermediate |
 | hostnaamfout op `fsc-mijnpeer-…:9443` | interne Service-naam ontbreekt in de SAN's; nieuwe CSR, opnieuw tekenen |
 | `Dirty database version N` | migratie brak af (vaak twee pods tegelijk); schoon de migratiestand van dat component op en herstart met één replica |
