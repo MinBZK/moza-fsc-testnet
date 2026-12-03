@@ -49,7 +49,7 @@ De test-PKI heeft een openbare en een geheime helft.
 Wie wat kan ontsleutelen staat in `pki/.sops.yaml`: één age-sleutel per persoon, met de naam erbij.
 Geen sleutels voor een Claude-sandbox of een andere gedeelde omgeving: toegang moet herleidbaar zijn
 tot een persoon. Een Claude-sessie werkt met de sleutel van wie hem draait, op diens eigen machine.
-De root-sleutel heeft een eigen regel met alleen de twee root-houders; voor het dagelijkse werk is hij
+De root-sleutel heeft een eigen regel met alleen de root-houders; voor het dagelijkse werk is hij
 niet nodig. `.sops.yaml` staat in déze repo en niet in de geheime: die valt onder het gratis
 GitHub-abonnement en heeft dus geen branch protection. Een nieuwe ontvanger loopt zo via een
 gereviewde PR. Wie de geheime repo kan wijzigen, kan ook geen sleutel ongemerkt vervangen:
@@ -81,19 +81,24 @@ creation_rules:
 
 ### Eenmalig: toegang krijgen
 
-1. Installeer `sops` en `age` (`brew install sops age`, of de releases op GitHub).
-2. Maak een sleutelpaar. Op Linux vindt sops `~/.config/sops/age/keys.txt` vanzelf; op macOS zoekt het
-   in `~/Library/Application Support/sops/age/`, dus zet daar `SOPS_AGE_KEY_FILE`.
+1. Installeer `sops` 3.12 of nieuwer en `age` (`brew install sops age`, of de releases op GitHub).
+   Oudere sops kan niet versleutelen voor een post-quantum-sleutel (`age1pq1…`); dat geldt ook voor
+   wie later `ontvangers` draait.
+2. Maak een post-quantum-sleutelpaar. age 1.4 doet dat standaard, age 1.3 alleen met `-pq`. Een
+   klassieke sleutel is na te rekenen door een toekomstige quantumcomputer, en wie de geheime repo nu
+   kopieert, kan hem dan alsnog openen. Op Linux vindt sops `~/.config/sops/age/keys.txt` vanzelf; op
+   macOS zoekt het in `~/Library/Application Support/sops/age/`, dus zet daar `SOPS_AGE_KEY_FILE`.
 
    ```bash
-   mkdir -p ~/.config/sops/age && age-keygen -o ~/.config/sops/age/keys.txt
+   mkdir -p ~/.config/sops/age && age-keygen -pq -o ~/.config/sops/age/keys.txt
    export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt   # macOS; ook in je shell-profiel
    ```
 
    Bewaar een kopie van `keys.txt` in je wachtwoordkluis. Kwijt betekent geen toegang, tot iemand je
    opnieuw toevoegt.
-3. Open een PR die je publieke sleutel (de `age1…` achter `# public key:` in `keys.txt`) met je naam
-   aan `pki/.sops.yaml` toevoegt: onder `keys:` en in de regel `.*`.
+3. Open een PR die je publieke sleutel (de `age1pq1…` achter `# public key:` in `keys.txt`) met je
+   naam aan `pki/.sops.yaml` toevoegt: onder `keys:` en in de regel `.*`. De sleutel is zo'n 1960
+   tekens; zet `# yamllint disable-line rule:line-length` op de regel erboven.
 4. Na de merge draait iemand met toegang, vanaf een bijgewerkte `main`, `pki/geheimen.sh ontvangers`
    en pusht de geheime repo (zie [Ontvangers nakijken](#ontvangers-nakijken)). Met een verouderde
    `pki/.sops.yaml` voeg je een verwijderde ontvanger stil weer toe. Voor een nieuwe root-houder
@@ -237,6 +242,10 @@ Verloopt of verdwijnt het token, dan gaat het niet stil mis: de push faalt, en d
 
 ## Openstaand
 
+- De meeste ontvangers in `pki/.sops.yaml` hebben nog een klassieke age-sleutel. sops versleutelt
+  voor elke ontvanger apart, dus zolang er één klassieke sleutel in een regel staat, beschermt een
+  post-quantum-sleutel die bestanden niet extra. Overstappen: iedereen levert een `age1pq1…` aan, en
+  daarna `ontvangers` en `ontvangers root`.
 - `FBS_DEPENDABOT_PR_SECRET` hangt aan een persoonlijk account. Een GitHub App in de org zou dat
   ontkoppelen, maar vraagt een org-admin.
 - Eén key doet lezen, deployen én verwijderen. Een read-only key voor de verificatiestappen zou het

@@ -4,16 +4,22 @@
 keys:
   - &mark age169l30nmfr8z42m2sx696r24nc99wf7qq6qfnytzdnfc2r5sh4gxstgtyuk  # Mark Reuvekamp (root-houder)
   - &ericwout age1zk2p34n4esgzkfwh5z3mu4kf05585jen923ved80s4pd46t70ynsswphd8  # Eric Wout van der Steen (root-houder)
+  # yamllint disable-line rule:line-length
+  - &jordy age1pq1dn92kfdxjzh5cuhv5ffz7grejwd6zqa2raaljqupr0pclcjq5gtv3hxsyh490026qen987kgua9jkj7ye4vz0x4hqg35fp5dryx9g4yv2ell9rtyxmxlx64khjqfr0ey38az8936cx68vw2afzj2ejsfrzze4ngdr2jl8pqy86f4dzmgpqhqg6q6hzytzznj0gt8hy5nf7wmwhmlu56uufurqs6r2ackvnwmyh3rm3wp8udcfgzzxshqqfec8rhj74wegvyrj75t38r35u6epg4jrxe0kaere42jd3fjfgmmttzd2g5hh4nujjm2m6dmvecvj69f4j9t74uz24jrwdsk5yd8hqm7gy0vmaa7pc2g0hdnznzvsr3ltz9095j96v24fsam2cnqdg262fj04cm5p5cv0crzsjhwkcsfj28uywt6wl48zpq3tdnuwtjlja90z979cmjhp3sg8t4dkvpfngkayudr9gec592sh43g9pv9hqsgrnyyxtcjcjukvtaxzuchz9utsv6uhf7zn2fu38wtwgvtq40gzz9tvnzzreavcnq6qwh7jz3c665sumq5fnlswk50ygujxcxnfvmxemnkfh4kdzly5zl72e48getegkj2xcw9gp44g3uq9pxgfetksq2smwvrn307rzvw2zqqjava7rzymjqecnvnqs8wspz8jzfv02mmpjffjny8glst9gydn9cthd9z4ax6svflgeuugwwlesv6sgepca5jf9j59xg8tzvnm5yknkjxzfrsk9retnakjchl3uqqzmnvzfyj4kr5w7gmkq7s6745z2etlajp9uc8wmjr7at2pfumwtj24gfup0s69vyp0xaa729f0mvv4qg9tn5uwyvvy7ygwdrh69m6psafvrcxvw6q4wtnpat30ydxl876pf83n204m36qgfyk8ndswaq6nfnvn0la2afdjedacdkr99agy2arvr6svgdwrwg2ryfswa56elsxzqhfjw8c2ucu8mqpsdec0kkugfxcwke68436aw4r6raqdhen20kutydxmeuf4ft9a4nprynqzptk658weg3m7zeyek0ytw4pd3qfc9fn2kgw62fm8a45txfkx34ycx2t7ug7txcgyqn2qlcnsanufqtqevf6x0gxxcuvgc2qrqjvwy3c6myvv5vvr79c8xre3jeezwku6waj85an0gserh4w8skukd8p325s3rfclzrvquarwt8drxvuc0z5x0dhgpfe25s0hs0cd3aleeyufmf6unvhcxda25ujtznrggdfq5ecva3hkdp4ew0djudf322ve9mtk3ek2ycsvf9y7aytl3n75wpt2j25yyfezmx3w6hlmcj4tuspck5hddxscryjy2uemc9hyxsh0f834ngg2wn3sj9uv330hcdszl2rneyszxvm2w6zv0p9fps4lznn8kuzzwsseqcs8ufyvdmku6zgfa003rha8suc9mqxaw28w4c2na7xpg0w4wnnuazk27dnun7kx9rn8f2fxwhzap94q06yt4ypnrl95he0wyqk9x6df3m90vq9e72tfsxjppccawnz6akgnsp4yx8zg6uj7qe8gv53d5myp7hg03342u6je9xtlevp5k4u3848gf9jsddlyqjdesffq033k84p24vv0rpyq7lfy4jcp3fkwja308u4yvt5zg5m6z66qcarntyswdsuwx2v89d5gvnmzfp2zhlhkqv329kut383u8pwt6mqgtecr99v426k5ktpq9czelmnh0wfvs0530y7uqfh87ftjlv4kawnxr6ltfqk5yr0wv90pxv2ul7hgpespy0jzjez7q6azmngsqadfh7qkd3t99907m93g7gm229r0dpvc2wvdx4nx9e5zlzpzzwvphky3ck50swlen8uyfu92v7tnsjk277pclgkprz5qqp99rsp  # Jordy Onrust (root-houder)
   - &joeri age1csdtlzkpmw5ukckezuavlm6cx88x3ng3we4mcqzwsx0j3e2fva9qcanqdr # Joeri Taelman (beheerder)
+  - &tijmen age17tlnft6twvdav9pdmcl6z4akz7c5u2xzp6llhffj579txnk8mfwqwtpw57  # Tijmen (GitHub: TijmenVDBrink) (beheerder)
 creation_rules:
   - path_regex: (^|/)groep/root/
     key_groups:
       - age:
           - *mark
           - *ericwout
+          - *jordy
   - path_regex: .*
     key_groups:
       - age:
           - *mark
           - *ericwout
+          - *jordy
           - *joeri
+          - *tijmen
