@@ -257,7 +257,8 @@ staan in git.
 
 Vervangt de beheerder de intermediate van het testnet, dan gaan ook jouw group-certs opnieuw via een
 CSR. Stop je met je peer, laat de beheerder dan `pki/out/mijnpeer/` en `pki/internal/mijnpeer/`
-weghalen: een verlopen cert in git laat de controles van elke PR falen.
+weghalen: een verlopen cert in git laat de controles van elke PR falen. Je OIN blijft wel
+gereserveerd tot je certs verlopen (zie [`pki/README.md`](../pki/README.md)).
 
 ## 4. ZAD inrichten
 
@@ -505,6 +506,7 @@ inclusief wat te doen als een accept-handtekening onderweg strandt.
 |----------|---------|
 | `missing port in manager address` | `:443` ontbreekt in `SELF_ADDRESS` of `DIRECTORY_MANAGER_ADDRESS` |
 | `required flag(s) "controller-registration-api-address" not set` | `CONTROLLER_REGISTRATION_API_ADDRESS` ontbreekt; verplicht voor elke manager |
+| `'<host>' is not in the list of DNS names of the certificate` | de host uit `SELF_ADDRESS` staat niet letterlijk in CN of SAN van het group-cert; een wildcard telt niet. Nieuwe CSR, opnieuw tekenen |
 | `certificate signed by unknown authority` | group/internal verwisseld, of `out/.../cert.pem` zonder intermediate |
 | hostnaamfout op `fsc-mijnpeer-…:9443` | interne Service-naam ontbreekt in de SAN's; nieuwe CSR, opnieuw tekenen |
 | `Dirty database version N` | migratie brak af (vaak twee pods tegelijk); schoon de migratiestand van dat component op en herstart met één replica |
