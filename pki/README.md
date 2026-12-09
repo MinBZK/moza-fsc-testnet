@@ -100,8 +100,8 @@ OIN = `subject.serialNumber` = Peer ID (1:1). In gebruik:
 | `magazijn-a` | `00000000000000100000` | moza-poc-fbs-berichtenbox, nog niet in git |
 | `dienstverlener` | `00000000000000900000` | git, deze repo (afnemer voor fundament-dienstverlener, ZAD `funda-xeq`) |
 | `moza` | `00000000000000002000` | git, deze repo (aanbieder en afnemer, ZAD `mfp-z64`) |
-| `nmc-pentest-1` | `00000000000000110000` | git, deze repo (afnemer voor de pentest van de NMC, gehost door MOZa, ZAD `mfp-z64`) |
-| `nmc-pentest-2` | `00000000000000120000` | git, deze repo (afnemer voor de pentest van de NMC, gehost door MOZa, ZAD `mfp-z64`) |
+| `nmc-pentest-1` | `00000000000000110000` | git, deze repo (afnemer voor de pentest van de NMC, gehost door de pentesters) |
+| `nmc-pentest-2` | `00000000000000120000` | git, deze repo (afnemer voor de pentest van de NMC, gehost door de pentesters) |
 
 Een nieuwe peer krijgt een OIN van de beheerder. Die controleert hem tegen de certs in git
 (`openssl x509 -noout -subject -nameopt sep_multiline`) én tegen de directory-ui. Geen van beide is
