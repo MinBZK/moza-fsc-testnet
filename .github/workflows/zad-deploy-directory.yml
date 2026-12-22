@@ -345,7 +345,7 @@ jobs:
     steps:
       - name: Deploy directory via zad-actions
         id: deploy
-        uses: RijksICTGilde/zad-actions/deploy@fca76d85e8b8ba6033f5f1c3a680e99b5ace6a83 # v4.5.0
+        uses: RijksICTGilde/zad-actions/deploy@2c99d4ac120597e1184450241d6948d148fad0fe # v4.5.2
         with:
           api-key: ${{ secrets.ZAD_API_KEY_DIRECTORY }}
           project-id: ${{ vars.ZAD_PROJECT_ID_DIRECTORY }}
@@ -471,7 +471,7 @@ jobs:
     steps:
       - name: Ruim de preview op via zad-actions
         id: cleanup
-        uses: RijksICTGilde/zad-actions/cleanup@fca76d85e8b8ba6033f5f1c3a680e99b5ace6a83 # v4.5.0
+        uses: RijksICTGilde/zad-actions/cleanup@2c99d4ac120597e1184450241d6948d148fad0fe # v4.5.2
         with:
           api-key: ${{ secrets.ZAD_API_KEY_DIRECTORY }}
           project-id: ${{ vars.ZAD_PROJECT_ID_DIRECTORY }}
