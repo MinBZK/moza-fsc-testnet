@@ -15,7 +15,7 @@
 # `.github/scripts/check-openfsc-version.sh` (lint-workflow) faalt als de OpenFSC-tags uiteenlopen;
 # een halve bump wordt niet groen. Verzetten gaat met `.github/scripts/bump-openfsc.sh <versie>`,
 # maar de digest hieronder blijft handwerk.
-FROM busybox:1.38.0-musl@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6 AS busybox
+FROM busybox:1.38.0-musl@sha256:d08c8fa1bd2ff48a2e28bab531d5076edf66eed42730a526557206210ebe529c AS busybox
 
 FROM docker.io/federatedserviceconnectivity/controller:v2.9.0@sha256:b1efa0c31729b4d1e75d5822f7158e7deac2f35522bb4492e67f4fd367fdb99c
 COPY --from=busybox /bin/busybox /bin/sh
